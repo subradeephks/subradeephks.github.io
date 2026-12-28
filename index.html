@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Python developer portfolio showcasing automation, web scraping, testing and data projects." />
   <title>Subradeeph | Python Developer</title>
+
   <style>
     :root {
       --bg: #0b1020;
@@ -20,252 +22,1593 @@
       --radius: 22px;
       --shadow: 0 24px 70px rgba(0,0,0,.28);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
     body {
-      margin: 0; color: var(--text); background:
+      margin: 0;
+      color: var(--text);
+      background:
         radial-gradient(circle at 12% 8%, rgba(124,58,237,.24), transparent 28rem),
         radial-gradient(circle at 88% 22%, rgba(236,72,153,.17), transparent 26rem),
         radial-gradient(circle at 55% 90%, rgba(6,182,212,.12), transparent 28rem),
         var(--bg);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65; overflow-x: hidden;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
-    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(11,16,32,.72); border-bottom: 1px solid var(--line); }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-weight: 850; letter-spacing: -.04em; font-size: 1.15rem; }
-    .brand span { color: var(--purple); }
-    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .9rem; }
-    .nav-links a:hover { color: white; }
-    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); color: white; border-radius: 10px; padding: 8px 12px; }
-    .hero { min-height: 690px; display: grid; align-items: center; grid-template-columns: 1.15fr .85fr; gap: 54px; padding: 86px 0 92px; }
-    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: #ddd6fe; border: 1px solid rgba(167,139,250,.32); background: rgba(139,92,246,.1); border-radius: 999px; padding: 7px 13px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
-    .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 16px var(--green); }
-    h1 { font-size: clamp(3.2rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.075em; margin: 25px 0 20px; }
-    .gradient-text { background: linear-gradient(105deg, #c4b5fd 8%, #f9a8d4 52%, #67e8f9 96%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 610px; margin: 0; }
-    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 13px; padding: 12px 18px; font-weight: 750; font-size: .92rem; transition: .2s ease; cursor: pointer; }
-    .btn-primary { border: 0; color: #101225; background: linear-gradient(110deg, #c4b5fd, #f9a8d4 60%, #a5f3fc); box-shadow: 0 10px 32px rgba(192,132,252,.2); }
-    .btn-secondary { background: var(--surface); color: var(--text); }
-    .btn:hover { transform: translateY(-3px); }
-    .hero-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 38px; color: var(--muted); font-size: .86rem; }
-    .hero-meta strong { display: block; color: white; font-size: 1.04rem; }
-    .visual { position: relative; min-height: 430px; display: grid; place-items: center; }
-    .orb { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: linear-gradient(135deg, rgba(139,92,246,.85), rgba(236,72,153,.72) 55%, rgba(34,211,238,.7)); filter: blur(1px); opacity: .88; box-shadow: 0 0 100px rgba(168,85,247,.25); }
-    .orb:before { content: ""; position: absolute; inset: 12px; border-radius: inherit; background: linear-gradient(145deg, #17142f, #10182b 70%); }
-    .code-card { position: relative; width: min(390px, 100%); border: 1px solid rgba(255,255,255,.2); background: rgba(14,20,39,.82); backdrop-filter: blur(18px); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; transform: rotate(3deg); }
-    .code-top { display: flex; align-items: center; gap: 7px; padding: 14px 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
-    .ball { width: 8px; height: 8px; border-radius: 50%; background: #fb7185; } .ball:nth-child(2) { background: #fbbf24; } .ball:nth-child(3) { background: #4ade80; }
-    pre { margin: 0; padding: 24px 22px 28px; font: 500 .9rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; color: #dbeafe; white-space: pre-wrap; }
-    .kw { color: #c4b5fd; } .fn { color: #67e8f9; } .str { color: #86efac; } .comment { color: #7886a5; }
-    .float-chip { position: absolute; border: 1px solid var(--line); background: rgba(20,27,49,.9); border-radius: 13px; padding: 10px 13px; box-shadow: var(--shadow); font-size: .8rem; color: #dbeafe; }
-    .chip-one { top: 35px; right: 0; } .chip-two { bottom: 35px; left: -8px; }
-    section { padding: 82px 0; }
-    .section-head { margin-bottom: 34px; }
-    .kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: .15em; font-weight: 800; font-size: .72rem; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; line-height: 1.1; margin: 9px 0 10px; }
-    .section-head p { color: var(--muted); margin: 0; max-width: 660px; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
-    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 27px; box-shadow: 0 14px 45px rgba(0,0,0,.12); }
-    .panel p { color: var(--muted); margin: 0 0 14px; }
-    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fact { border-radius: 15px; background: rgba(255,255,255,.055); padding: 16px; }
-    .fact small { display: block; color: var(--muted); font-size: .75rem; }
-    .fact strong { display: block; margin-top: 4px; font-size: .98rem; }
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .skill-card { border: 1px solid var(--line); border-radius: 18px; padding: 21px; background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); }
-    .skill-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(167,139,250,.25), rgba(103,232,249,.14)); font-size: 1.25rem; }
-    h3 { margin: 0 0 7px; font-size: 1.05rem; }
-    .skill-card p { color: var(--muted); margin: 0; font-size: .88rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
-    .tag { font-size: .75rem; border: 1px solid var(--line); background: rgba(255,255,255,.045); color: #d6def2; padding: 5px 9px; border-radius: 8px; }
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .project { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: linear-gradient(145deg, rgba(139,92,246,.11), rgba(255,255,255,.035) 58%); }
-    .project-number { color: var(--purple); font: 800 .8rem ui-monospace, monospace; }
-    .project h3 { font-size: 1.25rem; margin-top: 12px; }
-    .project p { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
-    .project-link { display: inline-block; margin-top: 18px; color: #c4b5fd; font-weight: 750; font-size: .84rem; }
-    .timeline { border-left: 1px solid rgba(167,139,250,.5); margin-left: 8px; padding-left: 25px; display: grid; gap: 22px; }
-    .timeline-item { position: relative; }
-    .timeline-item:before { content: ""; position: absolute; left: -31px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 18px rgba(244,114,182,.5); }
-    .timeline-item small { color: var(--cyan); font-weight: 750; }
-    .timeline-item p { color: var(--muted); margin: 5px 0 0; }
-    .contact-box { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 34px; border-radius: 24px; border: 1px solid rgba(196,181,253,.25); background: linear-gradient(120deg, rgba(139,92,246,.17), rgba(236,72,153,.1), rgba(34,211,238,.09)); }
-    .contact-box p { color: var(--muted); margin: 7px 0 0; }
-    footer { border-top: 1px solid var(--line); padding: 24px 0 35px; color: var(--muted); font-size: .82rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(11,16,32,.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: -.04em;
+      font-size: 1.15rem;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: white;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+
+    .hero {
+      min-height: 690px;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 54px;
+      padding: 86px 0 92px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      color: #ddd6fe;
+      border: 1px solid rgba(167,139,250,.32);
+      background: rgba(139,92,246,.1);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 16px var(--green);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7vw, 5.7rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      margin: 25px 0 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(105deg, #c4b5fd 8%, #f9a8d4 52%, #67e8f9 96%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 610px;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 18px;
+      font-weight: 750;
+      font-size: .92rem;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border: 0;
+      color: #101225;
+      background: linear-gradient(110deg, #c4b5fd, #f9a8d4 60%, #a5f3fc);
+      box-shadow: 0 10px 32px rgba(192,132,252,.2);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: white;
+      font-size: 1.04rem;
+    }
+
+    /* Code Illustration */
+
+    .visual {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139,92,246,.85), rgba(236,72,153,.72) 55%, rgba(34,211,238,.7));
+      filter: blur(1px);
+      opacity: .88;
+      box-shadow: 0 0 100px rgba(168,85,247,.25);
+    }
+
+    .orb:before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #17142f, #10182b 70%);
+    }
+
+    .code-card {
+      position: relative;
+      width: min(390px, 100%);
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(14,20,39,.82);
+      backdrop-filter: blur(18px);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: rotate(3deg);
+    }
+
+    .code-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 14px 17px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .ball {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fb7185;
+    }
+
+    .ball:nth-child(2) {
+      background: #fbbf24;
+    }
+
+    .ball:nth-child(3) {
+      background: #4ade80;
+    }
+
+    pre {
+      margin: 0;
+      padding: 24px 22px 28px;
+      font: 500 .9rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #dbeafe;
+      white-space: pre-wrap;
+    }
+
+    .kw { color: #c4b5fd; }
+    .fn { color: #67e8f9; }
+    .str { color: #86efac; }
+    .comment { color: #7886a5; }
+
+    .float-chip {
+      position: absolute;
+      border: 1px solid var(--line);
+      background: rgba(20,27,49,.9);
+      border-radius: 13px;
+      padding: 10px 13px;
+      box-shadow: var(--shadow);
+      font-size: .8rem;
+      color: #dbeafe;
+      z-index: 2;
+    }
+
+    .chip-one {
+      top: 35px;
+      right: 0;
+    }
+
+    .chip-two {
+      bottom: 35px;
+      left: -8px;
+    }
+
+    /* Common Section Styles */
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-weight: 800;
+      font-size: .72rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      margin: 9px 0 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 660px;
+    }
+
+    /* About Section */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 27px;
+      box-shadow: 0 14px 45px rgba(0,0,0,.12);
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .fact {
+      border-radius: 15px;
+      background: rgba(255,255,255,.055);
+      padding: 16px;
+    }
+
+    .fact small {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .fact strong {
+      display: block;
+      margin-top: 4px;
+      font-size: .98rem;
+    }
+
+    /* Skills Section */
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 21px;
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+    }
+
+    .skill-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, rgba(167,139,250,.25), rgba(103,232,249,.14));
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 0 0 7px;
+      font-size: 1.05rem;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .88rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .tag {
+      font-size: .75rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.045);
+      color: #d6def2;
+      padding: 5px 9px;
+      border-radius: 8px;
+    }
+
+    /* Projects Section */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(139,92,246,.11), rgba(255,255,255,.035) 58%);
+    }
+
+    .project-number {
+      color: var(--purple);
+      font: 800 .8rem ui-monospace, monospace;
+    }
+
+    .project h3 {
+      font-size: 1.25rem;
+      margin-top: 12px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: 8px 0 0;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: #c4b5fd;
+      font-weight: 750;
+      font-size: .84rem;
+    }
+
+    /* Experience Section */
+
+    .timeline {
+      border-left: 1px solid rgba(167,139,250,.5);
+      margin-left: 8px;
+      padding-left: 25px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item:before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 18px rgba(244,114,182,.5);
+    }
+
+    .timeline-item small {
+      color: var(--cyan);
+      font-weight: 750;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      margin: 5px 0 0;
+    }
+
+    /* Updated Contact Section */
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 34px;
+      border-radius: 24px;
+      border: 1px solid rgba(196,181,253,.25);
+      background: linear-gradient(120deg, rgba(139,92,246,.17), rgba(236,72,153,.1), rgba(34,211,238,.09));
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 7px 0 0;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-details a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-size: .95rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      transition: color .2s ease;
+    }
+
+    .contact-details a:hover {
+      color: var(--cyan);
+    }
+
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(167,139,250,.15);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,.2);
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .contact-info small {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 500;
+    }
+
+    .contact-info strong {
+      font-size: .95rem;
+      font-weight: 650;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 160px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 35px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Scroll Animation */
+
+    .js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .js-enabled .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Tablet Responsive Design */
+
     @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 20px; }
-      .visual { min-height: 380px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .skills { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px; background: #11172b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
-      .nav-links.open { display: flex; }
-      .menu-btn { display: inline-block; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+        gap: 20px;
+      }
+
+      .visual {
+        min-height: 380px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px;
+        background: #11172b;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
     }
+
+    /* Mobile Responsive Design */
+
     @media (max-width: 560px) {
-      .container { width: min(100% - 30px, 1120px); }
-      .hero { min-height: auto; padding: 65px 0 50px; }
-      .visual { min-height: 320px; }
-      .orb { width: 260px; height: 260px; }
-      .code-card { width: 94%; }
-      pre { font-size: .76rem; padding: 17px; }
-      .chip-one { right: -2px; top: 7px; } .chip-two { bottom: 5px; }
-      section { padding: 60px 0; }
-      .skills, .projects { grid-template-columns: 1fr; }
-      .contact-box { grid-template-columns: 1fr; padding: 25px; }
-      .quick-facts { grid-template-columns: 1fr 1fr; }
+      .container {
+        width: min(1120px, calc(100% - 30px));
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 65px 0 50px;
+      }
+
+      .visual {
+        min-height: 320px;
+      }
+
+      .orb {
+        width: 260px;
+        height: 260px;
+      }
+
+      .code-card {
+        width: 94%;
+      }
+
+      pre {
+        font-size: .76rem;
+        padding: 17px;
+      }
+
+      .chip-one {
+        right: -2px;
+        top: 7px;
+      }
+
+      .chip-two {
+        bottom: 5px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .skills,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 25px;
+      }
+
+      .contact-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .contact-actions .btn {
+        flex: 1 1 120px;
+      }
+
+      .quick-facts {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-info strong {
+        font-size: .85rem;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .js-enabled .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
+
 <body>
+
+  <!-- Navigation -->
+
   <div class="nav-wrap">
     <nav class="container">
-      <a class="brand" href="#home">Subradeeph<span>.</span></a>
+
+      <a class="brand" href="#home">
+        Subradeeph<span>.</span>
+      </a>
+
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Toggle navigation"
+        aria-controls="navLinks"
+        aria-expanded="false">
+        Menu
+      </button>
+
     </nav>
   </div>
 
   <main>
+
+    <!-- Hero Section -->
+
     <header class="container hero" id="home">
+
       <div>
-        <div class="eyebrow"><span class="dot"></span> Python Developer · Open to opportunities</div>
-        <h1>Hi, I'm<br><span class="gradient-text">Subradeeph.</span></h1>
-        <p>I build practical solutions with Python — from web scraping and browser automation to data workflows and software testing. I enjoy turning repetitive tasks into reliable, useful tools.</p>
+
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Python Developer · Open to opportunities
+        </div>
+
+        <h1>
+          Hi, I'm<br>
+          <span class="gradient-text">Subradeeph.</span>
+        </h1>
+
+        <p>
+          I build practical solutions with Python — from web
+          scraping and browser automation to data workflows
+          and software testing. I enjoy turning repetitive
+          tasks into reliable, useful tools.
+        </p>
+
         <div class="actions">
-          <a class="btn btn-primary" href="#projects">Explore my work ↗</a>
-          <a class="btn btn-secondary" href="#contact">Let's connect</a>
+
+          <a class="btn btn-primary" href="#projects">
+            Explore my work ↗
+          </a>
+
+          <a class="btn btn-secondary" href="#contact">
+            Let's connect
+          </a>
+
         </div>
+
         <div class="hero-meta">
-          <div><strong>Python</strong>Core language</div>
-          <div><strong>Automation</strong>Practical focus</div>
-          <div><strong>MCA</strong>Education</div>
+
+          <div>
+            <strong>Python</strong>
+            Core language
+          </div>
+
+          <div>
+            <strong>Automation</strong>
+            Practical focus
+          </div>
+
+          <div>
+            <strong>MCA</strong>
+            Education
+          </div>
+
         </div>
+
       </div>
+
       <div class="visual" aria-label="Decorative code illustration">
+
         <div class="orb"></div>
-        <div class="float-chip chip-one">✦ Python · Selenium</div>
-        <div class="float-chip chip-two">⚡ Automate the routine</div>
+
+        <div class="float-chip chip-one">
+          ✦ Python · Selenium
+        </div>
+
+        <div class="float-chip chip-two">
+          ⚡ Automate the routine
+        </div>
+
         <div class="code-card">
-          <div class="code-top"><span class="ball"></span><span class="ball"></span><span class="ball"></span><span style="margin-left:8px">solution.py</span></div>
+
+          <div class="code-top">
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span style="margin-left:8px">solution.py</span>
+          </div>
+
           <pre><span class="comment"># My technical toolkit</span>
 <span class="kw">primary</span> = {
-  <span class="str">"language"</span>: <span class="fn">Python</span>,
-  <span class="str">"scraping"</span>: [<span class="fn">Selenium</span>, <span class="fn">BeautifulSoup</span>,
-               <span class="fn">Requests</span>],
-  <span class="str">"data"</span>: [<span class="fn">Pandas</span>, <span class="fn">Excel</span>,
-           <span class="fn">Openpyxl</span>],
-  <span class="str">"automation"</span>: [<span class="fn">n8n</span>, <span class="fn">WebDriver</span>],
-  <span class="str">"testing"</span>: [<span class="fn">Selenium</span>, <span class="fn">Java</span>]
+  <span class="str">"language"</span>: <span class="str">"Python"</span>,
+  <span class="str">"scraping"</span>: [<span class="str">"Selenium"</span>, <span class="str">"BeautifulSoup"</span>,
+               <span class="str">"Requests"</span>],
+  <span class="str">"data"</span>: [<span class="str">"Pandas"</span>, <span class="str">"Excel"</span>,
+           <span class="str">"Openpyxl"</span>],
+  <span class="str">"automation"</span>: [<span class="str">"n8n"</span>, <span class="str">"WebDriver"</span>],
+  <span class="str">"testing"</span>: [<span class="str">"Selenium"</span>, <span class="str">"Java"</span>]
 }
 
-<span class="comment"># Building, automating & improving.</span></pre>
+<span class="comment"># Building, automating &amp; improving.</span></pre>
+
         </div>
+
       </div>
+
     </header>
 
+    <!-- About Section -->
+
     <section id="about">
+
       <div class="container">
-        <div class="section-head reveal"><div class="kicker">A little about me</div><h2>Curious mind. Practical builder.</h2><p>A quick introduction to the person behind the code.</p></div>
-        <div class="about-grid">
-          <div class="panel reveal">
-            <p>I'm a postgraduate in Computer Applications (MCA) with professional experience at Only Web, where I've worked across Python web scraping, data handling, SEO, product operations and workflow automation. I have also trained in Selenium automation testing and worked with Java, SQL and data science concepts.</p>
-            <p>I'm interested in building dependable automation, improving processes and continuing to grow across Python development and AI-powered workflows.</p>
-            <p><strong>Currently focused on:</strong> strengthening Python development, automation engineering and practical AI tools.</p>
-          </div>
-          <div class="panel quick-facts reveal">
-            <div class="fact"><small>Education</small><strong>MCA, 2024</strong></div>
-            <div class="fact"><small>Primary language</small><strong>Python</strong></div>
-            <div class="fact"><small>Testing</small><strong>Selenium</strong></div>
-            <div class="fact"><small>Based in</small><strong>Tamil Nadu, India</strong></div>
-            <div class="fact"><small>Interests</small><strong>Automation & AI</strong></div>
-            <div class="fact"><small>Approach</small><strong>Learn by building</strong></div>
-          </div>
+
+        <div class="section-head reveal">
+
+          <div class="kicker">A little about me</div>
+
+          <h2>Curious mind. Practical builder.</h2>
+
+          <p>A quick introduction to the person behind the code.</p>
+
         </div>
+
+        <div class="about-grid">
+
+          <div class="panel reveal">
+
+            <p>
+              I'm a postgraduate in Computer Applications (MCA)
+              with professional experience at Only Web, where
+              I've worked across Python web scraping, data
+              handling, SEO, product operations and workflow
+              automation. I have also trained in Selenium
+              automation testing and worked with Java, SQL
+              and data science concepts.
+            </p>
+
+            <p>
+              I'm interested in building dependable automation,
+              improving processes and continuing to grow across
+              Python development and AI-powered workflows.
+            </p>
+
+            <p>
+              <strong>Currently focused on:</strong>
+              strengthening Python development, automation
+              engineering and practical AI tools.
+            </p>
+
+          </div>
+
+          <div class="panel quick-facts reveal">
+
+            <div class="fact">
+              <small>Education</small>
+              <strong>MCA, 2024</strong>
+            </div>
+
+            <div class="fact">
+              <small>Primary language</small>
+              <strong>Python</strong>
+            </div>
+
+            <div class="fact">
+              <small>Testing</small>
+              <strong>Selenium</strong>
+            </div>
+
+            <div class="fact">
+              <small>Based in</small>
+              <strong>Tamil Nadu, India</strong>
+            </div>
+
+            <div class="fact">
+              <small>Interests</small>
+              <strong>Automation & AI</strong>
+            </div>
+
+            <div class="fact">
+              <small>Approach</small>
+              <strong>Learn by building</strong>
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
+
     </section>
+
+    <!-- Skills Section -->
 
     <section id="skills">
+
       <div class="container">
-        <div class="section-head reveal"><div class="kicker">What I work with</div><h2>Skills & toolkit</h2><p>A practical mix of development, automation, testing and data tools.</p></div>
-        <div class="skills">
-          <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Python Development</h3><p>Writing scripts and utilities to collect, clean and process data.</p><div class="tags"><span class="tag">Python</span><span class="tag">Requests</span><span class="tag">BeautifulSoup</span><span class="tag">Pandas</span></div></article>
-          <article class="skill-card reveal"><div class="skill-icon">↯</div><h3>Web Scraping</h3><p>Extracting structured information from websites and product pages.</p><div class="tags"><span class="tag">Selenium</span><span class="tag">WebDriver Manager</span><span class="tag">HTML parsing</span></div></article>
-          <article class="skill-card reveal"><div class="skill-icon">✓</div><h3>Automation Testing</h3><p>Automating browser interactions and validating web application flows.</p><div class="tags"><span class="tag">Selenium WebDriver</span><span class="tag">Java</span><span class="tag">Maven</span><span class="tag">XPath</span></div></article>
-          <article class="skill-card reveal"><div class="skill-icon">▦</div><h3>Data & Databases</h3><p>Working with tabular data, spreadsheets and relational queries.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Openpyxl</span><span class="tag">Pandas</span></div></article>
-          <article class="skill-card reveal"><div class="skill-icon">◈</div><h3>Data Science</h3><p>Foundational machine learning and predictive modelling experience.</p><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Decision Tree</span><span class="tag">Random Forest</span></div></article>
-          <article class="skill-card reveal"><div class="skill-icon">✧</div><h3>AI & Workflow Tools</h3><p>Exploring AI-assisted development and workflow automation.</p><div class="tags"><span class="tag">n8n</span><span class="tag">Prompt Engineering</span><span class="tag">ChatGPT</span><span class="tag">GitHub</span></div></article>
+
+        <div class="section-head reveal">
+
+          <div class="kicker">What I work with</div>
+
+          <h2>Skills & toolkit</h2>
+
+          <p>
+            A practical mix of development, automation,
+            testing and data tools.
+          </p>
+
         </div>
+
+        <div class="skills">
+
+          <article class="skill-card reveal">
+
+            <div class="skill-icon">⌘</div>
+
+            <h3>Python Development</h3>
+
+            <p>
+              Writing scripts and utilities to collect,
+              clean and process data.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Requests</span>
+              <span class="tag">BeautifulSoup</span>
+              <span class="tag">Pandas</span>
+            </div>
+
+          </article>
+
+          <article class="skill-card reveal">
+
+            <div class="skill-icon">↯</div>
+
+            <h3>Web Scraping</h3>
+
+            <p>
+              Extracting structured information from
+              websites and product pages.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Selenium</span>
+              <span class="tag">WebDriver Manager</span>
+              <span class="tag">HTML parsing</span>
+            </div>
+
+          </article>
+
+          <article class="skill-card reveal">
+
+            <div class="skill-icon">✓</div>
+
+            <h3>Automation Testing</h3>
+
+            <p>
+              Automating browser interactions and
+              validating web application flows.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Selenium WebDriver</span>
+              <span class="tag">Java</span>
+              <span class="tag">Maven</span>
+              <span class="tag">XPath</span>
+            </div>
+
+          </article>
+
+          <article class="skill-card reveal">
+
+            <div class="skill-icon">▦</div>
+
+            <h3>Data & Databases</h3>
+
+            <p>
+              Working with tabular data, spreadsheets
+              and relational queries.
+            </p>
+
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Openpyxl</span>
+              <span class="tag">Pandas</span>
+            </div>
+
+          </article>
+
+          <article class="skill-card reveal">
+
+            <div class="skill-icon">◈</div>
+
+            <h3>Data Science</h3>
+
+            <p>
+              Foundational machine learning and
+              predictive modelling experience.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Decision Tree</span>
+              <span class="tag">Random Forest</span>
+            </div>
+
+          </article>
+
+          <article class="skill-card reveal">
+
+            <div class="skill-icon">✧</div>
+
+            <h3>AI & Workflow Tools</h3>
+
+            <p>
+              Exploring AI-assisted development
+              and workflow automation.
+            </p>
+
+            <div class="tags">
+              <span class="tag">n8n</span>
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">ChatGPT</span>
+              <span class="tag">GitHub</span>
+            </div>
+
+          </article>
+
+        </div>
+
       </div>
+
     </section>
+
+    <!-- Projects Section -->
 
     <section id="projects">
+
       <div class="container">
-        <div class="section-head reveal"><div class="kicker">Selected work</div><h2>Projects that show how I think.</h2><p>Replace the repository links and add screenshots or live demos when your projects are ready to share.</p></div>
-        <div class="projects">
-          <article class="project reveal"><div class="project-number">PROJECT / 01</div><h3>Loan Approval Prediction</h3><p>A machine learning project that explores loan approval prediction using applicant data and classification models.</p><div class="tags"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">Decision Tree</span><span class="tag">Random Forest</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Add GitHub repository ↗</a></article>
-          <article class="project reveal"><div class="project-number">PROJECT / 02</div><h3>Website & Product Web Scraper</h3><p>A scraping workflow concept for collecting product titles, URLs, prices, descriptions and image information from websites.</p><div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">BeautifulSoup</span><span class="tag">CSV</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Add GitHub repository ↗</a></article>
-          <article class="project reveal"><div class="project-number">PROJECT / 03</div><h3>Browser Automation Tests</h3><p>Automated browser test scenarios covering common web interactions, element handling and form validation.</p><div class="tags"><span class="tag">Java</span><span class="tag">Selenium</span><span class="tag">Maven</span><span class="tag">XPath</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Add GitHub repository ↗</a></article>
-          <article class="project reveal"><div class="project-number">PROJECT / 04</div><h3>Spreadsheet Data Processing</h3><p>A reusable data processing workflow for cleaning, organising and exporting spreadsheet information.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Openpyxl</span><span class="tag">Excel</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Add GitHub repository ↗</a></article>
+
+        <div class="section-head reveal">
+
+          <div class="kicker">Selected work</div>
+
+          <h2>Projects that show how I think.</h2>
+
+          <p>
+            A selection of projects exploring Python,
+            automation, machine learning and data processing.
+          </p>
+
         </div>
+
+        <div class="projects">
+
+          <article class="project reveal">
+
+            <div class="project-number">PROJECT / 01</div>
+
+            <h3>Loan Approval Prediction</h3>
+
+            <p>
+              A machine learning project that explores
+              loan approval prediction using applicant
+              data and classification models.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Jupyter</span>
+              <span class="tag">Decision Tree</span>
+              <span class="tag">Random Forest</span>
+            </div>
+
+            <!-- Replace with your project repository URL -->
+
+            <a class="project-link"
+               href="https://github.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+          </article>
+
+          <article class="project reveal">
+
+            <div class="project-number">PROJECT / 02</div>
+
+            <h3>Website & Product Web Scraper</h3>
+
+            <p>
+              A scraping workflow concept for collecting
+              product titles, URLs, prices, descriptions
+              and image information from websites.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Selenium</span>
+              <span class="tag">BeautifulSoup</span>
+              <span class="tag">CSV</span>
+            </div>
+
+            <!-- Replace with your project repository URL -->
+
+            <a class="project-link"
+               href="https://github.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+          </article>
+
+          <article class="project reveal">
+
+            <div class="project-number">PROJECT / 03</div>
+
+            <h3>Browser Automation Tests</h3>
+
+            <p>
+              Automated browser test scenarios covering
+              common web interactions, element handling
+              and form validation.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag">Selenium</span>
+              <span class="tag">Maven</span>
+              <span class="tag">XPath</span>
+            </div>
+
+            <!-- Replace with your project repository URL -->
+
+            <a class="project-link"
+               href="https://github.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+          </article>
+
+          <article class="project reveal">
+
+            <div class="project-number">PROJECT / 04</div>
+
+            <h3>Spreadsheet Data Processing</h3>
+
+            <p>
+              A reusable data processing workflow for
+              cleaning, organising and exporting
+              spreadsheet information.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Openpyxl</span>
+              <span class="tag">Excel</span>
+            </div>
+
+            <!-- Replace with your project repository URL -->
+
+            <a class="project-link"
+               href="https://github.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+          </article>
+
+        </div>
+
       </div>
+
     </section>
+
+    <!-- Experience & Education Section -->
 
     <section id="experience">
+
       <div class="container">
-        <div class="section-head reveal"><div class="kicker">My journey</div><h2>Experience & education</h2><p>Cross-functional experience at Only Web, supported by technical training and academic foundations.</p></div>
-        <div class="panel reveal">
-          <div class="timeline">
-            <div class="timeline-item"><small>Professional experience · Only Web</small><h3>Python Developer | Web Scraping, Automation & Digital Operations</h3><p>Worked across multiple technical and digital roles at Only Web, contributing to Python-based web scraping, data extraction and processing, Excel workflows, SEO activities, product uploads, content operations and n8n workflow automation. Used AI-powered tools to support research, development and digital workflows.</p><div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">BeautifulSoup</span><span class="tag">Requests</span><span class="tag">Excel</span><span class="tag">SEO</span><span class="tag">n8n</span><span class="tag">AI Tools</span></div></div>
-            <div class="timeline-item"><small>Sep 2024 – Apr 2025</small><h3>Automation Testing Training</h3><p>QSpiders, Chennai — Selenium automation testing with Java, WebDriver and related tools.</p></div>
-            <div class="timeline-item"><small>2024</small><h3>Master of Computer Applications (MCA)</h3><p>Postgraduate qualification in Computer Applications.</p></div>
-            <div class="timeline-item"><small>Earlier education</small><h3>Bachelor of Computer Applications (BCA)</h3><p>Add your college name and graduation year here.</p></div>
-          </div>
+
+        <div class="section-head reveal">
+
+          <div class="kicker">My journey</div>
+
+          <h2>Experience & education</h2>
+
+          <p>
+            Cross-functional experience at Only Web,
+            supported by technical training and
+            academic foundations.
+          </p>
+
         </div>
+
+        <div class="panel reveal">
+
+          <div class="timeline">
+
+            <div class="timeline-item">
+
+              <small>Professional experience · Only Web</small>
+
+              <h3>
+                Python Developer | Web Scraping,
+                Automation & Digital Operations
+              </h3>
+
+              <p>
+                Worked across multiple technical and digital
+                roles at Only Web, contributing to Python-based
+                web scraping, data extraction and processing,
+                Excel workflows, SEO activities, product uploads,
+                content operations and n8n workflow automation.
+                Used AI-powered tools to support research,
+                development and digital workflows.
+              </p>
+
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Selenium</span>
+                <span class="tag">BeautifulSoup</span>
+                <span class="tag">Requests</span>
+                <span class="tag">Excel</span>
+                <span class="tag">SEO</span>
+                <span class="tag">n8n</span>
+                <span class="tag">AI Tools</span>
+              </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+              <small>Sep 2024 – Apr 2025</small>
+
+              <h3>Automation Testing Training</h3>
+
+              <p>
+                QSpiders, Chennai — Selenium automation
+                testing with Java, WebDriver and related tools.
+              </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+              <small>2024</small>
+
+              <h3>Master of Computer Applications (MCA)</h3>
+
+              <p>
+                Postgraduate qualification in Computer Applications.
+              </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+              <small>Earlier education</small>
+
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+
+              <p>
+                Undergraduate qualification in Computer Applications.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
+
     </section>
 
+    <!-- Updated Contact Section -->
+
     <section id="contact">
+
       <div class="container">
+
         <div class="contact-box reveal">
-          <div><div class="kicker">Have a project or opportunity?</div><h2>Let's build something useful.</h2><p>I'm open to connecting about Python development, web scraping and automation opportunities.</p></div>
-          <div class="actions" style="margin:0"><a class="btn btn-primary" href="mailto:your.email@example.com">Email me ↗</a><a class="btn btn-secondary" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+
+          <div>
+
+            <div class="kicker">
+              Have a project or opportunity?
+            </div>
+
+            <h2>Let's build something useful.</h2>
+
+            <p>
+              I'm open to connecting about Python development,
+              web scraping and automation opportunities.
+            </p>
+
+            <div class="contact-details">
+
+              <!-- Phone Number -->
+
+              <a href="tel:+918870712889">
+
+                <span class="contact-icon">
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                    19.79 19.79 0 0 1-8.63-3.07
+                    19.5 19.5 0 0 1-6-6
+                    19.79 19.79 0 0 1-3.07-8.67
+                    A2 2 0 0 1 4.11 2h3
+                    a2 2 0 0 1 2 1.72
+                    12.84 12.84 0 0 0 .7 2.81
+                    2 2 0 0 1-.45 2.11L8.09 9.91
+                    a16 16 0 0 0 6 6l1.27-1.27
+                    a2 2 0 0 1 2.11-.45
+                    12.84 12.84 0 0 0 2.81.7
+                    A2 2 0 0 1 22 16.92z"/>
+
+                  </svg>
+
+                </span>
+
+                <span class="contact-info">
+                  <small>Phone Number</small>
+                  <strong>+91 88707 12889</strong>
+                </span>
+
+              </a>
+
+              <!-- Email Address -->
+
+              <a href="mailto:subradeephks@gmail.com">
+
+                <span class="contact-icon">
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m2 6 10 7 10-7"/>
+
+                  </svg>
+
+                </span>
+
+                <span class="contact-info">
+                  <small>Email Address</small>
+                  <strong>subradeephks@gmail.com</strong>
+                </span>
+
+              </a>
+
+              <!-- Location -->
+
+              <div style="display:flex;align-items:center;gap:12px">
+
+                <span class="contact-icon">
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10
+                    a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+
+                  </svg>
+
+                </span>
+
+                <span class="contact-info">
+                  <small>Location</small>
+                  <strong>Tamil Nadu, India</strong>
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Contact Buttons -->
+
+          <div class="contact-actions">
+
+            <a class="btn btn-primary"
+               href="mailto:subradeephks@gmail.com">
+              Email me ↗
+            </a>
+
+            <a class="btn btn-secondary"
+               href="tel:+918870712889">
+              Call me ↗
+            </a>
+
+            <!-- Replace with your LinkedIn profile URL -->
+
+            <a class="btn btn-secondary"
+               href="https://www.linkedin.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+
+          </div>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
-  <footer><div class="container footer-inner"><span>© <span id="year"></span> Subradeeph. Built with curiosity and code.</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <span>
+        © <span id="year">2026</span> Subradeeph.
+        Built with curiosity and code.
+      </span>
+
+      <a href="#home">Back to top ↑</a>
+
+    </div>
+
+  </footer>
+
+  <!-- JavaScript -->
+
   <script>
+
+    // Mobile navigation
+
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
+
     menuBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
+
+      menuBtn.setAttribute(
+        'aria-expanded',
+        String(open)
+      );
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+
+        navLinks.classList.remove('open');
+
+        menuBtn.setAttribute(
+          'aria-expanded',
+          'false'
+        );
+
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+
+    // Automatically update copyright year
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    // Scroll reveal animation
+
+    if ('IntersectionObserver' in window) {
+
+      document.documentElement.classList.add('js-enabled');
+
+      const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      }, {
+        threshold: 0.12
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+
+    }
+
   </script>
+
 </body>
 </html>
